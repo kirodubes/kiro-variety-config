@@ -1,5 +1,25 @@
 # Changelog
 
+## 2026.11.20
+
+### What Changed
+- A new default Kiro wallpaper now reaches every user. With auto-rotate on, Variety copied the wallpaper on screen at
+  first login into `~/.config/variety/wallpaper/` and pointed XFCE at that copy, so a new `kiro-wallpaper.jpg` from
+  kiro-system-files never showed on an installed system (seen on the VirtualBox VM: the old rainbow stayed).
+- Variety's "current wallpaper" record was still the ArcoLinux path; it now names the Kiro default, so History → Back
+  returns to it and the "Missing file" line at every start is gone.
+
+### Technical Details
+- `variety.conf`: `wallpaper_auto_rotate = False`, so Variety sets the real file instead of a rotated copy. Kiro's
+  wallpapers are landscape with no EXIF orientation; only a sideways phone photo a user adds stays unturned.
+- `wallpaper/wallpaper.jpg.txt`: `/usr/share/backgrounds/arco/arco-wallpaper.jpg` →
+  `/usr/share/backgrounds/kiro/kiro-wallpaper.jpg`. Both changes must go together: with a valid path and auto-rotate
+  still on, Variety would snapshot the default at every login.
+- Reaches new homes through `/etc/skel` only (or `skell`).
+
+### Files Modified
+- `etc/skel/.config/variety/variety.conf`, `etc/skel/.config/variety/wallpaper/wallpaper.jpg.txt`, `CHANGELOG.md`
+
 ## 2026.11.14
 
 ### What Changed
