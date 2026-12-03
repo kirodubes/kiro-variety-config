@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026.12.03
+
+### What Changed
+- Desktop list comment in `set_wallpaper_kiro` no longer names Hyprland noctura: kiro-hyprland-noctura is retired (never an official edition; packages and repos deleted).
+
+### Technical Details
+- Comment-only change; rides along with the next real update, no rebuild needed.
+
+### Files Modified
+- `etc/skel/.config/variety/scripts/set_wallpaper_kiro`
+
 ## 2026.11.20
 
 ### What Changed
