@@ -1,5 +1,24 @@
 # Changelog
 
+## 2026.12.07
+
+### What Changed
+- **Variety no longer "upgrades" itself on a new user's first login.** The package left out `.version`, so a new
+  user's Variety thought it came from 0.4.12: it replaced its scripts and rewrote `~/.config/autostart/variety.desktop`
+  with its own `sleep 20 && variety --profile …` entry. Now `.version` ships (0.9.2, the Variety in the repos), and
+  the user keeps Kiro's autostart.
+
+### Technical Details
+- `etc/skel/.config/variety/.version`: 0.9.0 → 0.9.2 (0.9.0 still set off Variety's upgrade path).
+- Recipe `~/KIRO-PKG-BUILD-APPS/kiro-variety-config/PKGBUILD`: `cp` of `.version` next to `.firstrun` and
+  `.last_change_time` (the `*` glob skips dotfiles).
+- When Variety moves past 0.9.2, new users run its upgrade path once again: bump `.version` with it.
+- Tested on picard (fresh Budgie login): log says "Last run version was 0.9.2", autostart stays `Exec=/usr/bin/variety`.
+
+### Files Modified
+- `etc/skel/.config/variety/.version`
+- `~/KIRO-PKG-BUILD-APPS/kiro-variety-config/PKGBUILD`
+
 ## 2026.12.03
 
 ### What Changed
